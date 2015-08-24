@@ -17,7 +17,7 @@ The other major components of a visualization are:
 | Property      | Type          | Description    |
 | :------------ |:-------------:| :------------- |
 | data          | Array&lt;Data&gt;  | Definitions of data to visualize. See the [Data](Data) page.|
-| scales        | Array&lt;Scale&gt; | Scale transform definitions (optional). See the [Scales](Scales) page.|
+| scales        | Array&lt;Scale&gt; | Scale transform definitions (optional). See the [[Scales|Scales]] page.|
 | axes          | Array&lt;Axis&gt;  | Axis definitions (optional). See the [Axes](Axes) page.|
 | legends       | Array&lt;Legend&gt;| Legend definitions (optional). See the [Legends](Legends) page.|
 | marks         | Array&lt;Mark&gt;  | Graphical mark definitions. See the [Marks](Marks) page.|
