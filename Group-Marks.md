@@ -17,7 +17,7 @@ Group marks are populated from data just like any other mark: the `from` propert
 
 Groups differ from other mark types in their ability to contain children marks. Marks defined within a group mark can _inherit_ data from their parent group. For inheritance to work each data element for a group must contain data elements of its own. This arrangement of nested data is typically achieved by _facetting_ the data, such that each group-level data element includes its own array of sub-elements. Facets can be constructed using the __facet__ or __window__ data transforms (see the [Data Transforms](Data-Transform) page) or can be loaded directly as hierarchical data (e.g., using the __treejson__ data type, see the [Data](Data) page for more).
 
-### Scales, Axes and Legengs
+### Scales, Axes and Legends
 
 Groups can also contain their own `scales`, `axes`, and `legends` definitions. These definitions are the same as those used in a top-level visualization definition, barring a few simple differences:
 
@@ -35,4 +35,6 @@ Groups are perhaps more easily understood by example. The visualization specific
 | [barley](http://vega.github.io/vega/editor/index.html?spec=barley)| uses facets and group marks, but rather than layering data, each sub-group is placed in its own plot to create a small multiples display. In addition, a group-level scale is used to conveniently place items along the y-axis in each plot.|
 | [grouped_bar](http://vega.github.io/vega/editor/index.html?spec=grouped_bar) | uses the group mark to subdivide data to create a grouped bar chart display.|
 | [scatter_matrix](http://vega.github.io/vega/editor/index.html?spec=scatter_matrix) | uses the __cross__ transform and group marks to create a scatter plot matrix display.|
+
+
 
