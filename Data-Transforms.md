@@ -48,7 +48,7 @@ Computes aggregate summary statistics (e.g., median, min, max) over groups of da
 | Property            | Type                | Description  |
 | :------------------ |:-------------------:| :------------|
 | groupby             | Array&lt;String&gt; | An optional array of fields by which to group data values by.|
-| summarize           | JSON                | Summary aggregates to compute for each group. This property supports two formats: a convenient short format, and a more complete long format.| 
+| summarize           | JSON                | Summary aggregates to compute for each group. This property supports two formats: a convenient short format, and a more complete long format. | 
 
 The short format uses a single object hash that maps from field names to one or more aggregation operations: `{"foo": "mean", "bar": ["sum", "median"]}`. The aggregation operation can be either a single string or an array of strings, each a valid aggregation operation name.
 
