@@ -1,34 +1,38 @@
 > [Wiki](Home) ▸ [[Documentation]] ▸ **Group Marks**
 
-__Vega__ is a _visualization grammar_: a declarative format for describing and creating data visualizations. Other, existing grammars ([Wilkinson's Grammar of Graphics](http://books.google.com/books/about/The_Grammar_of_Graphics.html?id=_kRX4LoFfGQC), [Wickham's ggplot2](http://ggplot2.org/) and [Tableau's VizQL](http://www.tableausoftware.com/products/technology)) focus on rapid generation of charts to support analysis. However, in service of rapid specification these systems make a number of decisions on behalf of the user, and also impose limits on the type of visualizations one can create. Vega is intended to be lower-level, enabling fine-gained control of the visualization design. Vega's model of visualization design is intimately influenced by the [Protovis](http://protovis.org) and [D3](http://d3js.org) frameworks, and [research](http://idl.cs.washington.edu) at Stanford and the University of Washington.
+Group marks are a special kind of mark that can contain other marks. A group mark definition is in many ways similar to the top-level [Visualization](Visualization) definition: a group can contain scales, axes, legends and marks. However, note that one can not set top-level `width`, `height`, `padding` or `data` definitions. Instead, group marks use the same `"from"` data definition and visual property sets as other marks.
 
-A Vega specification is simply a JSON object that describes an interactive visualization. A specification describes the data sets used, scale transforms and encoding algorithms, axes and legends, visual marks (rectangles, lines, shapes, etc) whose properties may depend on the data, and signals and predicates that modify the visualization in response to user interaction. In effect, Vega specifications can serve as a "file format" for custom visualization designs. These specifications may be read and interpreted by a runtime system to dynamically create visualizations, or a specification may be cross-compiled to provide a reusable visualization component, in the form of editable code for a specific visualization framework (such as D3).
+Group marks can be used in a variety of designs. For example:
+* To incorporate multiple visualizations within the same Vega specification.
+* To create layered or stacked visualizations, in which each layer or stack contains a different subset of data.
+* To create small multiples displays in which a visualization design is systematically repeated over different data subsets.
 
-While intended to be a general (platform-agnostic) specification, Vega has been primary designed for creating web-based visualizations using HTML5 technologies such as Canvas and SVG (Scalable Vector Graphics). This focus has inevitably sculpted the specification language to the web domain.
+### Basic Visual Properties
 
-## Overview
+Group marks support the same visual properties as `rect` marks. For instance, group marks can have `x`, `y`, `width`, and `height` values, as well as fill and stroke properties. By default, group marks have no stroke or fill, and inherit the spatial properties of their parent group or top-level visualization.
 
-A Vega __specification__ is simply a [JSON](http://en.wikipedia.org/wiki/JSON) object that describes an interactive visualization design. We will refer to the top-level object as the _Visualization_ specification. A [Visualization](Visualization) consists of basic properties (such as the width and height of the view) and definitions for: the [Data](Data) to visualize, [Scales](Scales) that map data values to visual values, [Axes](Axes) and [Legends](Legends) that visualize these scales, graphical [Marks](Marks) (such as rectangles, circles, arcs, etc) that visualize the data, [Signals](Signals) to capture user interaction and [Predicates](Predicates) to modify the visualization in response.
+### Backing Data
 
-To start learning Vega, we recommend first working through the introductory __[Bar Chart Tutorial](Tutorial)__.
+Group marks are populated from data just like any other mark: the `from` property defines a source data set along with any desired data transforms. One group instance will be created for each element in the backing data set. If no `from` property is specified, the group will receive data from its parent group (if it is nested within another group) or will be backed by a single null value (if it is a top-level group).
 
-Next, you can explore the online examples in the __[Vega Editor](http://vega.github.io/vega-editor/)__ and read the more detailed documentation below.
+Groups differ from other mark types in their ability to contain children marks. Marks defined within a group mark can _inherit_ data from their parent group. For inheritance to work each data element for a group must contain data elements of its own. This arrangement of nested data is typically achieved by _facetting_ the data, such that each group-level data element includes its own array of sub-elements. Facets can be constructed using the __facet__ or __window__ data transforms (see the [Data Transforms](Data-Transform) page) or can be loaded directly as hierarchical data (e.g., using the __treejson__ data type, see the [Data](Data) page for more).
 
-## Specification Components
+### Scales, Axes and Legengs
 
-Documentation for each major component of a Vega specification can be found on these wiki pages:
+Groups can also contain their own `scales`, `axes`, and `legends` definitions. These definitions are the same as those used in a top-level visualization definition, barring a few simple differences:
 
-| Page          | Description  |
-| :------------ | :------------|
-| [Visualization](Visualization) | Top-level visualization properties. |
-| [Data](Data)                   | Define and load data to visualize.  |
-| [Data Transforms](Data-Transforms) | Transform data prior to visualization. |
-| [Scales](Scales)               | Map data properties to visual properties using scales. |
-| [Axes](Axes)                   | Axes visualize scales for spatial encodings. |
-| [Legends](Legends)             | Legends visualize scales for color, shape and size encodings. |
-| [Marks](Marks)                 | Visualize data using various graphical marks. |
-| [Group Marks](Group-Marks)     | A special kind of mark that can contain other marks. |
-| [Signals](Signals)             | Dynamic variables to drive interactive behaviors. |
-| [Predicates](Predicates)       | Conditions (or "selections") to modify mark properties. |
-| [Runtime](Runtime)             | Deploying and using the browser-based Vega runtime. |
-| [Headless Mode](Headless-Mode) | Server-side Vega using "headless" rendering. |
+* Scales, axes and legends defined at the group level reference the width and height values of the current group, _not_ the top-level visualization.
+* If a scale is defined using the same name as a previously defined scale, the pre-existing scale will be shadowed (overloaded) by the new definition within the context of this group. Scale definitions cascade, so that any (non-shadowed) scales defined at a higher level are still accessible.
+* Scale domain definitions can omit the (normally required) `"data"` property. If no `"data"` property is provided in the domain definition, the group-level data will be used to determine the domain. Note that this group-level data is exactly the same data that gets passed along to child marks.
+
+## Examples
+
+Groups are perhaps more easily understood by example. The visualization specifications included with the online Vega editor showcase a number of use cases for groups, including
+
+| Example                                      | Description                         |
+| :------------------------------------------- | :---------------------------------- |
+| [stacked_area](http://vega.github.io/vega/editor/index.html?spec=stacked_area) [jobs](http://vega.github.io/vega/editor/index.html?spec=jobs) | use a __facet__ transform to gather data into individual series (or stacks). A group mark is then used to layer each stack. In this case, each group has the same position.|
+| [barley](http://vega.github.io/vega/editor/index.html?spec=barley)| uses facets and group marks, but rather than layering data, each sub-group is placed in its own plot to create a small multiples display. In addition, a group-level scale is used to conveniently place items along the y-axis in each plot.|
+| [grouped_bar](http://vega.github.io/vega/editor/index.html?spec=grouped_bar) | uses the group mark to subdivide data to create a grouped bar chart display.|
+| [scatter_matrix](http://vega.github.io/vega/editor/index.html?spec=scatter_matrix) | uses the __cross__ transform and group marks to create a scatter plot matrix display.|
+
