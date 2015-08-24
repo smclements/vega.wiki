@@ -1,3 +1,5 @@
+
+
 A visualization is the top-level object in Vega, and is the container for all visual elements. A visualization consists of a rectangular canvas (the space in which the visual elements reside) and a viewport (a window on to that canvas). In most cases the two are the same size; if the viewport is smaller then the region should be scrollable.
 
 Within the visualization is a sub-region called the "data rectangle". All marks reside within the data rectangle. By default the data rectangle fills up the full canvas. Optional padding adds space between the borders of the canvas and data rectangle into which axes can be placed. Note that the total width and height of a visualization is determined by the data rectangle size plus the padding values.
@@ -17,7 +19,7 @@ The other major components of a visualization are:
 | Property      | Type          | Description    |
 | :------------ |:-------------:| :------------- |
 | data          | Array&lt;Data&gt;  | Definitions of data to visualize. See the [Data](Data) page.|
-| scales        | Array&lt;Scale&gt; | Scale transform definitions (optional). See the [[Scales|Scales]] page.|
+| scales        | Array&lt;Scale&gt; | Scale transform definitions (optional). See the [Scales](Scales) page.|
 | axes          | Array&lt;Axis&gt;  | Axis definitions (optional). See the [Axes](Axes) page.|
 | legends       | Array&lt;Legend&gt;| Legend definitions (optional). See the [Legends](Legends) page.|
 | marks         | Array&lt;Mark&gt;  | Graphical mark definitions. See the [Marks](Marks) page.|
