@@ -25,7 +25,7 @@ Groups can also contain their own `scales`, `axes`, and `legends` definitions. T
 * If a scale is defined using the same name as a previously defined scale, the pre-existing scale will be shadowed (overloaded) by the new definition within the context of this group. Scale definitions cascade, so that any (non-shadowed) scales defined at a higher level are still accessible.
 * Scale domain definitions can omit the (normally required) `"data"` property. If no `"data"` property is provided in the domain definition, the group-level data will be used to determine the domain. Note that this group-level data is exactly the same data that gets passed along to child marks.
 
-## Examples
+##### Examples
 
 Groups are perhaps more easily understood by example. The visualization specifications included with the online Vega editor showcase a number of use cases for groups, including
 
@@ -35,6 +35,4 @@ Groups are perhaps more easily understood by example. The visualization specific
 | [barley](http://vega.github.io/vega/editor/index.html?spec=barley)| uses facets and group marks, but rather than layering data, each sub-group is placed in its own plot to create a small multiples display. In addition, a group-level scale is used to conveniently place items along the y-axis in each plot.|
 | [grouped_bar](http://vega.github.io/vega/editor/index.html?spec=grouped_bar) | uses the group mark to subdivide data to create a grouped bar chart display.|
 | [scatter_matrix](http://vega.github.io/vega/editor/index.html?spec=scatter_matrix) | uses the __cross__ transform and group marks to create a scatter plot matrix display.|
-
-
 
