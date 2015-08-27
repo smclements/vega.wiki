@@ -1,3 +1,5 @@
+> [Wiki](Home) ▸ [[Documentation]] ▸ **Expressions**
+
 To enable custom calculations, Vega includes its own _expression language_ for writing basic formulas. These expressions are used by the [filter](Data-Transforms#-filter) and [formula](wiki/Data-Transforms#-formula) transforms to modify data, and within [signal](Signals) definitions to process user input.
 
 The expression language is a restricted subset of JavaScript. All basic arithmetic, logical and property access expressions are supported, as are boolean, number, string, object (`{}`) and array (`[]`) literals. 
@@ -6,7 +8,7 @@ To keep the expression language simple, secure and free of unwanted side effects
 
 This wiki page documents the user-facing aspects of the expression language exposed by Vega. For those interested in implementation aspects, the bulk of the expression language &ndash; including parsing, code generation, and most of the constant and function definitions &ndash; are maintained in the [vega-expression module](http://github.com/vega/vega-expression).
 
-## Bound Variables
+### Bound Variables
 
 __datum__
 
@@ -20,7 +22,7 @@ __signals__
 
 In addition, you can reference any signal value by name. For example, if you have defined a signal named `hover` within your Vega specification, you can refer to it directly within an expression (e.g., `hover.value`).
 
-## Constants
+### Constants
 
 In addition to the bound variables, the expression language includes the following constant values.
 
@@ -36,7 +38,7 @@ In addition to the bound variables, the expression language includes the followi
 | `SQRT1_2`     | the square root of 0.5 (alias to `Math.SQRT1_2`) |
 | `SQRT2`       | the square root of 2 (alias to `Math.SQRT1_2`) |
 
-## Functions
+### Functions
 
 All expression language functions, grouped by category.
 
