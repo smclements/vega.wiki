@@ -69,7 +69,7 @@ These properties can be arbitrarily nested in order to perform _indirect_ field 
 | offset        | Number        | A simple additive offset to bias the final value, equivalent to (value + offset). Offsets are added _after_ any scale transformation and multipliers.|
 | band          | Boolean       | If true, and _scale_ is specified, uses the range band of the scale as the retrieved value. This option is useful for determining widths with an ordinal scale.|
 
-## Examples
+##### Examples
 
 The constant value `5`.
 ```
